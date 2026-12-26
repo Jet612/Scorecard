@@ -240,9 +240,9 @@ export default function App() {
                 <Button
                   variant="ghost"
                   className="!px-2"
-                  aria-label="Next round"
-                  disabled={isLatestRound}
-                  onClick={() => goToRound(activeRoundIndex + 1)}
+                  aria-label={isLatestRound ? `Start round ${roundNumber + 1}` : 'Next round'}
+                  disabled={isLatestRound && isRoundEmpty(currentRound)}
+                  onClick={() => (isLatestRound ? startNextRound() : goToRound(activeRoundIndex + 1))}
                 >
                   <ChevronRight size={20} />
                 </Button>
