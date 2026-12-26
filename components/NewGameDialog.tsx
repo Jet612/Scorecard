@@ -12,8 +12,8 @@ export const NewGameDialog: React.FC<NewGameDialogProps> = ({ onStart, onClose }
 
   return (
     <Dialog title="Start a new game?" onClose={onClose}>
-      <p className="mb-4 text-slate-600">This clears every score and goes back to round 1. You can't undo this.</p>
-      <label className="mb-6 flex cursor-pointer items-center gap-2.5 text-slate-700">
+      <p className="mb-4 text-stone-600">This clears every score and goes back to round 1. You can't undo this.</p>
+      <label className="mb-6 flex cursor-pointer items-center gap-2.5 text-stone-700">
         <input
           type="checkbox"
           checked={keepPlayers}

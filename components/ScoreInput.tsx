@@ -36,7 +36,7 @@ export const ScoreInput: React.FC<ScoreInputProps> = ({ label, score, isLast, on
         onKeyDown={(e) => {
           if (e.key === 'Enter') onEnter(e.currentTarget);
         }}
-        className="block w-20 rounded-lg border border-slate-300 bg-slate-50 py-2.5 pl-6 pr-2 sm:w-24 sm:pr-3 text-right text-lg font-bold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-300 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500"
+        className="block w-20 rounded-lg border border-stone-300 bg-stone-50 py-2.5 pl-6 pr-2 sm:w-24 sm:pr-3 text-right text-lg font-bold tabular-nums text-stone-900 placeholder:font-normal placeholder:text-stone-300 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500"
       />
       {/* Phone number pads often have no minus key. index.css shows this on touch screens only. */}
       <button
@@ -46,7 +46,7 @@ export const ScoreInput: React.FC<ScoreInputProps> = ({ label, score, isLast, on
         onPointerDown={(e) => e.preventDefault()}
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => update(text.startsWith('-') ? text.slice(1) : `-${text}`)}
-        className="sign-toggle absolute inset-y-0 left-0 w-7 items-center justify-center text-lg text-slate-500"
+        className="sign-toggle absolute inset-y-0 left-0 w-7 items-center justify-center text-lg text-stone-500"
       >
         ±
       </button>

@@ -54,7 +54,7 @@ export const AddPlayer: React.FC<AddPlayerProps> = ({ startOpen, onAdd }) => {
         autoComplete="off"
         aria-label="Player name"
         placeholder="Player name"
-        className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+        className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-base shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
       />
       {/* Keep focus in the field, so the phone keyboard stays up between names */}
       <Button type="submit" onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} disabled={!name.trim()}>

@@ -28,7 +28,7 @@ export const Dialog: React.FC<DialogProps> = ({ title, onClose, children }) => {
         // The dialog has no padding, so a press on the element itself is on the backdrop.
         if (e.target === e.currentTarget) onClose();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-0 text-stone-900 shadow-xl backdrop:bg-stone-900/50"
     >
       <div className="p-6">
         <h2 className="mb-2 text-lg font-bold">{title}</h2>

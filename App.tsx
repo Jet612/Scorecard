@@ -191,18 +191,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen font-sans">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-20 bg-primary-700 text-white">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-4">
           <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-primary-600 p-2 text-white max-[359px]:hidden">
-              <Trophy size={20} />
-            </div>
-            <h1 className="sr-only text-xl font-bold tracking-tight text-slate-900 sm:not-sr-only">Scorecard</h1>
+            <Trophy size={22} className="shrink-0 text-amber-400" />
+            <h1 className="sr-only text-xl font-bold tracking-tight sm:not-sr-only">Scorecard</h1>
           </div>
 
           <div className="flex items-center gap-1">
             <Button
-              variant="ghost"
+              variant="header"
               className="!px-2 sm:!px-3"
               onClick={() => setWinCondition(winCondition === 'high' ? 'low' : 'high')}
               title={`Switch to ${winCondition === 'high' ? 'low' : 'high'} score wins`}
@@ -211,7 +209,7 @@ export default function App() {
               {winCondition === 'high' ? 'High score wins' : 'Low score wins'}
             </Button>
             {players.length > 0 && (
-              <Button variant="ghost" className="!px-2 sm:!px-3" onClick={() => setIsNewGameOpen(true)}>
+              <Button variant="header" className="!px-2 sm:!px-3" onClick={() => setIsNewGameOpen(true)}>
                 <RotateCcw size={16} className="mr-1.5" /> New game
               </Button>
             )}
@@ -222,8 +220,8 @@ export default function App() {
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-6">
         {players.length === 0 ? (
           <div className="pt-12 text-center">
-            <h2 className="mb-1 text-xl font-bold text-slate-900">Who's playing?</h2>
-            <p className="text-slate-500">Add everyone's name to start keeping score.</p>
+            <h2 className="mb-1 text-xl font-bold text-stone-900">Who's playing?</h2>
+            <p className="text-stone-500">Add everyone's name to start keeping score.</p>
           </div>
         ) : (
           <>
@@ -238,7 +236,7 @@ export default function App() {
                 >
                   <ChevronLeft size={20} />
                 </Button>
-                <h2 className="min-w-[5.5rem] whitespace-nowrap text-center sm:min-w-[6rem] text-xl font-bold tabular-nums text-slate-900">Round {roundNumber}</h2>
+                <h2 className="min-w-[5.5rem] whitespace-nowrap text-center sm:min-w-[6rem] text-xl font-bold tabular-nums text-stone-900">Round {roundNumber}</h2>
                 <Button
                   variant="ghost"
                   className="!px-2"
@@ -251,13 +249,13 @@ export default function App() {
               </div>
 
               {players.length > 1 && (
-                <label className="flex min-w-0 items-center gap-2 text-sm text-slate-500">
+                <label className="flex min-w-0 items-center gap-2 text-sm text-stone-500">
                   <span className="sr-only sm:not-sr-only">Sort by</span>
                   <span className="relative min-w-0">
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as SortOption)}
-                      className="w-full cursor-pointer appearance-none text-ellipsis rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-8 text-base font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 sm:text-sm"
+                      className="w-full cursor-pointer appearance-none text-ellipsis rounded-lg border border-stone-300 bg-white py-2 pl-3 pr-8 text-base font-medium text-stone-700 shadow-sm hover:bg-stone-50 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 sm:text-sm"
                     >
                       {Object.entries(SORT_LABELS).map(([value, label]) => (
                         <option key={value} value={value}>{label}</option>
@@ -269,8 +267,8 @@ export default function App() {
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div aria-hidden="true" className="flex gap-2 border-b border-slate-200 px-3 py-2 text-xs font-medium text-slate-500 sm:gap-3 sm:px-4">
+            <div className="rounded-xl border border-stone-200 bg-white shadow-sm">
+              <div aria-hidden="true" className="flex gap-2 border-b border-stone-200 px-3 py-2 text-xs font-medium text-stone-500 sm:gap-3 sm:px-4">
                 <span className="flex-1">Player</span>
                 <span>Total</span>
                 <span className="w-20 pr-2 text-right sm:w-24 sm:pr-3">Round {roundNumber}</span>
@@ -296,7 +294,7 @@ export default function App() {
                 <SortableContext items={visiblePlayers} strategy={verticalListSortingStrategy}>
                   <ul
                     ref={listRef}
-                    className="divide-y divide-slate-100 [&>li:last-child]:rounded-b-xl"
+                    className="divide-y divide-stone-100 [&>li:last-child]:rounded-b-xl"
                     onFocus={(e) => {
                       if (e.target.matches('[data-score-input]')) {
                         setHeldOrder(prev => prev ?? sortedPlayers.map(p => p.id));
@@ -368,12 +366,12 @@ export default function App() {
         )}
       </main>
 
-      <footer className="py-6 text-center text-sm text-slate-400">
+      <footer className="py-6 text-center text-sm text-stone-400">
         <a
           href="https://github.com/jet612/scorecard"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 transition-colors hover:text-slate-600"
+          className="inline-flex items-center gap-2 transition-colors hover:text-stone-600"
         >
           <Github size={16} />
           <span>View on GitHub</span>

@@ -10,10 +10,10 @@ interface RoundsTableProps {
 }
 
 export const RoundsTable: React.FC<RoundsTableProps> = ({ players, rounds, totals, activeRoundIndex, onSelectRound }) => (
-  <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-sm">
     <table className="w-full text-sm tabular-nums">
       <thead>
-        <tr className="border-b border-slate-200 text-slate-500">
+        <tr className="border-b border-stone-200 text-stone-500">
           <th scope="col" className="sticky left-0 bg-white px-4 py-2 text-left font-medium">Round</th>
           {players.map(p => (
             <th key={p.id} scope="col" className="max-w-[7rem] truncate px-3 py-2 text-right font-medium" title={p.name}>
@@ -26,7 +26,7 @@ export const RoundsTable: React.FC<RoundsTableProps> = ({ players, rounds, total
         {rounds.map((round, i) => {
           const background = i === activeRoundIndex ? 'bg-primary-50' : 'bg-white';
           return (
-            <tr key={i} className={`border-b border-slate-100 ${background}`}>
+            <tr key={i} className={`border-b border-stone-100 ${background}`}>
               <th scope="row" className={`sticky left-0 text-left font-medium ${background}`}>
                 <button
                   type="button"
@@ -39,14 +39,14 @@ export const RoundsTable: React.FC<RoundsTableProps> = ({ players, rounds, total
                 </button>
               </th>
               {players.map(p => (
-                <td key={p.id} className="px-3 py-2 text-right text-slate-700">{round[p.id] ?? '–'}</td>
+                <td key={p.id} className="px-3 py-2 text-right text-stone-700">{round[p.id] ?? '–'}</td>
               ))}
             </tr>
           );
         })}
       </tbody>
       <tfoot>
-        <tr className="font-bold text-slate-900">
+        <tr className="font-bold text-stone-900">
           <th scope="row" className="sticky left-0 bg-white px-4 py-2.5 text-left">Total</th>
           {players.map(p => (
             <td key={p.id} className="px-3 py-2.5 text-right">{totals[p.id]}</td>
