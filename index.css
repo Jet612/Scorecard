@@ -1,0 +1,10 @@
+/* The ± button only helps where there is an on-screen keyboard, and only while typing. */
+.sign-toggle {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .score-input:focus-within .sign-toggle {
+    display: flex;
+  }
+}

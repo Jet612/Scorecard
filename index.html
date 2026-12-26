@@ -3,24 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scorecard - Simple Scorekeeper</title>
+    <title>Scorecard</title>
+    <meta name="description" content="Keep score for card and board games, round by round." />
+    <meta name="theme-color" content="#17487b" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏆</text></svg>" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        // Without this, buttons stay highlighted after a tap on phones
+        future: { hoverOnlyWhenSupported: true },
         theme: {
           extend: {
             colors: {
               primary: {
-                50: '#eef2ff',
-                100: '#e0e7ff',
-                200: '#c7d2fe',
-                300: '#a5b4fc',
-                400: '#818cf8',
-                500: '#6366f1',
-                600: '#4f46e5',
-                700: '#4338ca',
-                800: '#3730a3',
-                900: '#312e81',
+                50: '#eff5fb',
+                100: '#d9e8f6',
+                200: '#b3d0ec',
+                300: '#82b1dd',
+                400: '#4d8dc9',
+                500: '#2a70b3',
+                600: '#1c5a99',
+                700: '#17487b',
+                800: '#133a63',
+                900: '#0e2945',
               }
             }
           }
@@ -39,7 +44,7 @@
 </script>
 <link rel="stylesheet" href="/index.css">
 </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-primary-200">
+  <body class="bg-stone-50 text-stone-900 antialiased selection:bg-primary-200">
     <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
 </body>
