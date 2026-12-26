@@ -88,13 +88,13 @@ export default function App() {
     return result;
   }, [players, rounds]);
 
-  const leaderIds = useMemo(() => {
+  // Ties share a place, so two players tied for 1st are followed by 3rd
+  const placeOf = (id: string) => {
     const scores = players.map(p => totals[p.id]);
-    // Nobody leads until someone has scored
-    if (scores.every(score => score === 0)) return [];
-    const best = winCondition === 'high' ? Math.max(...scores) : Math.min(...scores);
-    return players.filter(p => totals[p.id] === best).map(p => p.id);
-  }, [players, totals, winCondition]);
+    // Nobody has a place until someone has scored
+    if (scores.every(score => score === 0)) return null;
+    return 1 + scores.filter(score => (winCondition === 'high' ? score > totals[id] : score < totals[id])).length;
+  };
 
   const sortedPlayers = useMemo(() => {
     const sorted = [...players];
@@ -192,7 +192,7 @@ export default function App() {
   return (
     <div className="min-h-screen font-sans">
       <header className="sticky top-0 z-20 bg-primary-700 text-white">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-4">
+        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4 sm:h-16">
           <div className="flex items-center gap-2">
             <Trophy size={22} className="shrink-0 text-amber-400" />
             <h1 className="sr-only text-xl font-bold tracking-tight sm:not-sr-only">Scorecard</h1>
@@ -217,7 +217,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl space-y-4 px-4 py-6">
+      <main className="mx-auto max-w-3xl space-y-4 px-4 py-4 sm:py-6">
         {players.length === 0 ? (
           <div className="pt-12 text-center">
             <h2 className="mb-1 text-xl font-bold text-stone-900">Who's playing?</h2>
@@ -311,7 +311,7 @@ export default function App() {
                         total={totals[player.id]}
                         score={currentRound[player.id]}
                         roundNumber={roundNumber}
-                        isLeader={leaderIds.includes(player.id)}
+                        place={placeOf(player.id)}
                         isLast={i === visiblePlayers.length - 1}
                         canDrag={sortBy === 'custom' && players.length > 1}
                         onScoreChange={(score) => setScore(player.id, score)}
